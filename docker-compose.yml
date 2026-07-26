@@ -1,0 +1,16 @@
+services:
+  api:
+    build: .
+    image: recsys-app
+    ports:
+      - "8000:8000"
+    command: ["uvicorn", "app.api:app", "--host", "0.0.0.0", "--port", "8000"]
+
+  streamlit:
+    build: .
+    image: recsys-app
+    ports:
+      - "8501:8501"
+    # Imports src/recommend.py directly rather than calling the API service,
+    # so there's no functional dependency on `api` -- both just need artifacts/.
+    command: ["streamlit", "run", "app/streamlit_app.py", "--server.address", "0.0.0.0", "--server.port", "8501"]

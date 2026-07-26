@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.venv/
+venv/
+
+# Data (large / regenerable)
+data/raw/
+data/processed/
+
+# Trained artifacts (large binaries; results.json is kept as evidence)
+artifacts/*.pt
+artifacts/*.pkl
+
+# OS
+.DS_Store
+
+# IDE
+.vscode/
+.idea/

@@ -1,0 +1,43 @@
+# config.yaml
+# All tunable hyperparameters for the project live here. Nothing is
+# hardcoded in model/training code -- see src/config.py for the loader.
+seed: 42
+
+data:
+  dataset: "ml-100k"            # MovieLens 100k
+  min_interactions_per_user: 5  # users below this -> cold-start bucket
+  max_seq_len: 50               # sequences truncated/padded to this length
+  raw_dir: "data/raw"
+  processed_dir: "data/processed"
+
+svd:
+  n_factors: 100
+  n_epochs: 20
+  lr_all: 0.005
+  reg_all: 0.02
+
+gru:
+  embed_dim: 64
+  hidden_dim: 128
+  num_layers: 1
+  dropout: 0.2
+  batch_size: 128
+  epochs: 30
+  learning_rate: 0.001
+  weight_decay: 0.00001
+  early_stopping_patience: 5
+  use_attention: false          # optional lightweight-attention stretch goal (Section 12)
+
+eval:
+  k_values: [5, 10, 20]         # metrics reported at each k
+  primary_k: 10                 # headline number
+
+serving:
+  host: "0.0.0.0"
+  port: 8000
+  default_k: 10
+
+artifacts:
+  model_path: "artifacts/gru_model.pt"
+  id_maps_path: "artifacts/id_maps.pkl"
+  results_path: "artifacts/results.json"
