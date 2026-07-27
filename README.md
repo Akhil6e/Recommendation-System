@@ -336,15 +336,4 @@ recsys/
 ├── Dockerfile / docker-compose.yml
 ```
 
-## 11. Future work
 
-- Extend the sequential model with self-attention (SASRec-style) to
-  capture longer-range dependencies than a single-layer GRU's hidden
-  state can carry.
-- Try an implicit-feedback ALS baseline alongside SVD — since Section 5
-  shows explicit-rating RMSE optimization is a poor proxy for top-N
-  ranking, a ranking-aware classical baseline (implicit ALS / BPR)
-  would be a fairer classical comparison point than rating-based SVD.
-- Add lightweight experiment tracking (e.g., a local MLflow instance)
-  once there's more than one architecture variant to compare beyond the
-  attention on/off toggle.
